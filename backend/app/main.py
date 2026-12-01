@@ -71,7 +71,7 @@ def create_app() -> FastAPI:
         log.exception("unhandled error: %s", type(exc).__name__)
         return JSONResponse({"detail": "internal server error"}, status_code=500)
 
-    @app.get("/api/health")
+    @app.api_route("/api/health", methods=["GET", "HEAD"])
     def health():
         return {"status": "ok", "version": __version__, "ai_provider": settings.ai_provider}
 

@@ -22,6 +22,7 @@ def upload(client, name, data, ctype="application/octet-stream"):
 
 def test_health_and_status(client):
     assert client.get("/api/health").json()["status"] == "ok"
+    assert client.head("/api/health").status_code == 200  # load balancers / wait-on probe with HEAD
     s = client.get("/api/ai/status").json()
     assert s["provider"] == "mock" and s["configured"] is True
     assert "api_key" not in str(s).lower()

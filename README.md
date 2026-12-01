@@ -167,14 +167,18 @@ These are synthetic, partly in-distribution results. No real-LLM results have be
 
 | Suite | Command | Result at release |
 |---|---|---|
-| Backend unit + API (pytest) | `cd backend && pytest --cov=app` | 72 passed, 91% line coverage |
+| Backend unit + API + regression (pytest) | `cd backend && pytest --cov=app` | 83 passed, 92% line coverage |
 | Backend lint | `ruff check .` | clean |
 | Evaluation | `python -m evaluation.run_eval` | see above |
-| Frontend unit (Vitest + Testing Library) | `cd frontend && npm test` | 19 passed |
+| Frontend unit (Vitest + Testing Library) | `cd frontend && npm test` | 20 passed |
+| Accessibility (axe-core, desktop + mobile) | `node scripts/a11y-audit.mjs` | 0 violations on 20 page/viewport combinations |
 | Frontend types / lint / build | `npm run typecheck && npm run lint && npm run build` | clean |
 | End-to-end (Playwright) | `BASE_URL=http://localhost:3000 node scripts/e2e-smoke.mjs` | 13 checks passed |
 
-CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs all of these and builds the Docker images.
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs all of these, plus dependency audits, and builds the
+Docker images. Pre-release audit: [PRE_RELEASE_AUDIT.md](PRE_RELEASE_AUDIT.md) ·
+[TEST_RESULTS.md](TEST_RESULTS.md) · [SECURITY_REPORT.md](SECURITY_REPORT.md) ·
+[KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) · [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
 ## Project layout
 

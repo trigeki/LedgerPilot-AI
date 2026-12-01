@@ -82,7 +82,7 @@ jobs:
           cp -r .next/static .next/standalone/.next/static
           cp -r public .next/standalone/public
           PORT=3000 HOSTNAME=127.0.0.1 nohup node .next/standalone/server.js > frontend.log 2>&1 &
-          npx --yes wait-on@8 -t 60000 http://127.0.0.1:3000/api/health
+          npx --yes wait-on@8 -t 60000 http-get://127.0.0.1:3000/api/health
       - name: Playwright smoke test
         working-directory: frontend
         run: |
