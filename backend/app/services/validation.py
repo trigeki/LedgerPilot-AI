@@ -53,6 +53,21 @@ def _in_source(cents: int, source: str) -> bool:
     return False
 
 
+def labelled_totals(source_text: str) -> set[int]:
+    """Amounts printed next to a 'total' label, found by the deterministic parser (independent of the AI)."""
+    from app.ai.heuristics import labelled_amounts
+
+    found: set[int] = set()
+    for raw in labelled_amounts(source_text, "total"):
+        try:
+            cents = to_cents(raw)
+        except MoneyParseError:
+            continue
+        if cents is not None:
+            found.add(cents)
+    return found
+
+
 def validate_extraction(ext: DocumentExtraction, source_text: str, *, today: date | None = None,
                         verify_against_source: bool = True) -> ValidatedDocument:
     today = today or date.today()
@@ -105,6 +120,13 @@ def validate_extraction(ext: DocumentExtraction, source_text: str, *, today: dat
         label = "subtotal" if subtotal is not None else "total"
         issues.append(_issue("line_items_mismatch", ERROR,
                              f"line items sum to {computed / 100:.2f} but {label} is {target / 100:.2f}"))
+
+    if verify_against_source and total is not None:
+        printed = labelled_totals(source_text)
+        if printed and total not in printed:
+            shown = ", ".join(f"{c / 100:.2f}" for c in sorted(printed))
+            issues.append(_issue("total_disagrees_with_document", ERROR,
+                                 f"AI total {total / 100:.2f} differs from the printed total ({shown})"))
 
     if verify_against_source:
         src = _source_numbers(source_text)

@@ -44,7 +44,7 @@ export function SettingsView() {
         <Card title="AI usage by operation">
           {usage.data && usage.data.by_operation.length === 0 && <p className="text-sm text-slate-600">No AI calls yet.</p>}
           {usage.data && usage.data.by_operation.length > 0 && (
-            <div className="overflow-x-auto">
+            <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="AI usage table (scrollable)">
               <table className="table">
                 <caption className="sr-only">AI usage</caption>
                 <thead>
@@ -179,7 +179,7 @@ function AccountsCard({
           </p>
         )}
       </form>
-      <div className="max-h-96 overflow-auto">
+      <div className="relative max-h-96 overflow-auto" tabIndex={0} role="region" aria-label="Accounts table (scrollable)">
         <table className="table">
           <caption className="sr-only">Accounts</caption>
           <thead>

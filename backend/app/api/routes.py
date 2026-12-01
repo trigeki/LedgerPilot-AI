@@ -212,6 +212,10 @@ def post_document(doc_id: int, db: Session = Depends(get_db)):
         raise HTTPException(409, "document is matched to a bank transaction; posting would double count")
     if d.total_cents is None or d.suggested_account_id is None or d.doc_date is None:
         raise HTTPException(409, "document needs a total, date and account before posting")
+    base = get_settings().base_currency
+    if (d.currency or base) != base:
+        raise HTTPException(409, f"document currency {d.currency} differs from base currency {base}; "
+                                 "multi-currency posting is not supported")
     amount = d.total_cents if d.direction == "income" else -d.total_cents
     t = Transaction(source="document", document_id=d.id, date=d.doc_date,
                     description=f"{d.vendor or d.filename} {d.invoice_number or ''}".strip(), vendor=d.vendor,

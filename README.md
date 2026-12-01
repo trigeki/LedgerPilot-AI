@@ -187,8 +187,8 @@ samples/   Synthetic bank CSV and sample invoices for manual upload
 
 ## Limitations
 
-* Single-user. There is no login or roles. `API_TOKEN` protects direct API access, but the browser UI does not send
-  it, so a public deployment needs an authenticating reverse proxy. See [SECURITY.md](SECURITY.md).
+* One shared login (optional HTTP Basic via `APP_USERNAME`/`APP_PASSWORD`, which requires HTTPS) with no roles or
+  per-user audit attribution. See [SECURITY.md](SECURITY.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 * Cash-basis P&L only; no double-entry journal, balance sheet, accruals, multi-currency conversion or sales-tax
   filing.
 * Image receipts need a vision-capable provider. The mock provider cannot read images and routes them to review.

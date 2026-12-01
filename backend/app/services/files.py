@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pypdf import PdfReader
-from pypdf.errors import PdfReadError
+from pypdf.errors import LimitReachedError
 
 MAX_PDF_PAGES = 50
 
@@ -81,7 +81,9 @@ def extract_pdf_text(data: bytes) -> str:
         return "\n".join((page.extract_text() or "") for page in reader.pages).strip()
     except UploadRejected:
         raise
-    except (PdfReadError, ValueError, KeyError, TypeError, OSError) as exc:
+    except LimitReachedError as exc:
+        raise UploadRejected("PDF rejected: content exceeds decompression safety limits") from exc
+    except Exception as exc:  # noqa: BLE001 - untrusted input into a third-party parser
         raise UploadRejected("PDF could not be parsed (malformed or corrupted)") from exc
 
 

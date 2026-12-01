@@ -192,7 +192,8 @@ def eval_documents_and_reconciliation() -> tuple[dict, dict]:
         text = "\n".join(d["lines"]) + "\n"
         blob = text_pdf(d["lines"]) if d["filename"].endswith(".pdf") else text.encode()
         start = time.perf_counter()
-        doc = process_document(db, data=blob, filename=d["filename"], sniffed=files.sniff(blob, d["filename"]))
+        doc = process_document(db, data=blob, filename=d["filename"], sniffed=files.sniff(blob, d["filename"]),
+                               business_name="Northwind Studio")
         per_doc_ms.append((time.perf_counter() - start) * 1000)
         doc_ids[d["id"]] = doc.id
         lab = d["label"]

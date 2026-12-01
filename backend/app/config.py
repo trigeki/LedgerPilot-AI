@@ -52,6 +52,11 @@ class Settings(BaseSettings):
     ai_input_cost_per_mtok: float | None = None
     ai_output_cost_per_mtok: float | None = None
 
+    # --- Business -------------------------------------------------------------
+    # Tells the AI which side of an invoice the business is on (income vs expense).
+    business_name: str = ""
+    base_currency: str = Field(default="USD", min_length=3, max_length=3)
+
     # --- Bookkeeping policy -------------------------------------------------
     review_confidence_threshold: float = Field(default=0.80, ge=0, le=1)
     duplicate_window_days: int = Field(default=3, ge=0, le=60)

@@ -24,17 +24,20 @@ configured. Controls in v0.1:
 | Prompt injection | Heuristic detection forces human review; unguessable per-request data boundaries; control tokens stripped; the model has no tools or data access; output is schema-validated against an account allowlist; extracted amounts are verified against the source. |
 | Uploads | Size limit (`MAX_UPLOAD_MB`); type detected by magic bytes; only PDF/PNG/JPEG/WEBP/CSV/TXT accepted; encrypted and oversized PDFs rejected; random storage names; filenames sanitised; files are never served back or executed. |
 | Exports | CSV/XLSX formula injection prevented by escaping cells that start with `= + - @`. |
-| API | Optional bearer token (`API_TOKEN`, constant-time comparison); CORS allowlist; Pydantic input validation; generic 500 responses without stack traces; OpenAPI docs disabled when `APP_ENV=production`. |
+| Access | Optional sign-in gate (`APP_USERNAME`/`APP_PASSWORD`, HTTP Basic, constant-time comparison) in the Next.js proxy; the API token is injected server-side and client-supplied `Authorization` headers are discarded. |
+| API | Optional bearer token (`API_TOKEN`, constant-time comparison); upload `Content-Length` checked before the body is buffered; CORS allowlist; Pydantic input validation; generic 500 responses without stack traces; OpenAPI docs disabled when `APP_ENV=production`. |
 | Browser | CSP (`default-src 'self'`, `frame-ancestors 'none'`), `X-Content-Type-Options`, `Referrer-Policy: no-referrer`, `Permissions-Policy`; no third-party scripts, fonts, cookies or analytics. |
-| Integrity | Hash-chained audit log with a verification endpoint; integer-cent arithmetic. |
+| Integrity | Hash-chained audit log with a verification endpoint; SQLite transactions take the write lock up front (`BEGIN IMMEDIATE`), so concurrent requests cannot fork the chain; integer-cent arithmetic. |
 | Containers | Non-root users; the backend is not published to the host in Docker Compose; the frontend binds to 127.0.0.1. |
 | Errors | Provider errors are reported by status code only; response bodies, which may contain document content, are not echoed. |
 
 ## Known limitations (read before deploying beyond your own machine)
 
-* **No user accounts or roles.** The app assumes a single trusted user. `API_TOKEN` protects direct API access,
-  but the browser UI does not send it. To expose LedgerPilot on a network, put it behind an authenticating reverse
-  proxy (e.g. OAuth2 Proxy, Cloudflare Access, or basic auth over TLS) and terminate TLS there.
+* **Single shared login, no roles.** Set `APP_USERNAME`/`APP_PASSWORD` to require HTTP Basic sign-in on every page
+  and API call, and `API_TOKEN` so the backend only accepts calls the frontend forwards. Basic auth has no logout,
+  lockout or MFA, and sends credentials on every request, so **HTTPS is mandatory** (terminate TLS at a reverse
+  proxy). Multi-user accounts with roles are on the roadmap. For anything beyond a trusted small team, put an
+  identity-aware proxy (OAuth2 Proxy, Cloudflare Access, etc.) in front.
 * **The audit log is tamper-evident, not tamper-proof.** Someone with write access to the database can rewrite the
   whole chain. For stronger guarantees, ship events to write-once storage.
 * **Data at rest is not encrypted** by the application. Use full-disk or volume encryption.

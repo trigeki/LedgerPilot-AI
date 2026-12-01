@@ -25,8 +25,10 @@ def _accounts_block(accounts: Sequence[dict]) -> str:
 
 
 def extraction_messages(text: str, accounts: Sequence[dict], max_chars: int,
-                        has_image: bool = False) -> tuple[str, str]:
+                        has_image: bool = False, business_name: str = "") -> tuple[str, str]:
     wrapped, tag = wrap_untrusted(text or "(no text layer - see attached image)", max_chars, "document")
+    business = (f'The business keeping these books is "{business_name[:120]}".' if business_name
+                else "The business name is not configured; infer direction from cues such as 'Bill To'.")
     system = f"""You are the extraction component of a bookkeeping system.
 Your job: read one invoice or receipt and return the requested JSON fields.
 
@@ -35,7 +37,8 @@ Extraction rules:
   estimate any amount. If a value is not printed, return null.
 - Dates must be returned as YYYY-MM-DD.
 - direction is "expense" when the business is paying the counterparty and "income" when the business
-  issued the invoice to a customer.
+  issued the invoice to a customer. {business}
+- vendor is the counterparty: the seller for expenses, the customer for income.
 - suggested_account_code must be one of the codes in the chart of accounts below, or null.
 - confidence (0-1) reflects how sure you are about the account and the extracted fields together.
 - explanation: one or two sentences citing the evidence for the account choice.

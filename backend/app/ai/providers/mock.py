@@ -44,7 +44,8 @@ class MockProvider:
     def _extract(self, request: AIRequest) -> dict:
         text: str = request.payload.get("text") or ""
         accounts = request.payload.get("accounts", [])
-        fields = extract_fields(text)
+        business = request.payload.get("business_name") or ""
+        fields = extract_fields(text, (business,) if business else ())
         found = [k for k in ("vendor", "document_date", "total") if fields.get(k)]
         cat_text = " ".join([fields.get("vendor") or "", *(li["description"] for li in fields["line_items"])])
         sign = 1 if fields["direction"] == "income" else -1

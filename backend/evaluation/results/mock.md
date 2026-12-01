@@ -1,6 +1,6 @@
 # Evaluation results: `mock` provider
 
-* Run at: 2026-12-01T18:45:55.825269+00:00
+* Run at: 2026-12-01T19:03:06.462128+00:00
 * Model: `mock-deterministic-v1`
 * Environment: Python 3.13.18, Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39
 * Dataset: 165 labelled transactions, 48 labelled documents, 41 labelled bank lines (synthetic, seed 2026)
@@ -21,7 +21,7 @@
 | reconciliation_match_precision | ≥ 98.0% | 100.0% | **PASS** |
 | report_integrity | ≥ 100.0% | 100.0% | **PASS** |
 | silent_amount_errors_max | ≤ 0 | 0 | **PASS** |
-| mean_categorization_latency_ms_per_txn_max | ≤ 2000.000 ms | 1.348 ms | **PASS** |
+| mean_categorization_latency_ms_per_txn_max | ≤ 2000.000 ms | 1.229 ms | **PASS** |
 | cost_per_transaction_usd_max | ≤ $0.005000 | $0.000000 | **PASS** |
 
 ## Categorisation
@@ -81,8 +81,8 @@ TP=12 FP=0 FN=0 -> precision 100.0%, recall 100.0%
 
 ## Latency & cost
 
-* Categorisation: 1.348 ms per transaction end-to-end (9 AI calls, avg 1.83 ms/call, p95 2.26 ms)
-* Document processing: p50 7.13 ms, p95 9.44 ms per document
+* Categorisation: 1.229 ms per transaction end-to-end (9 AI calls, avg 1.74 ms/call, p95 2.07 ms)
+* Document processing: p50 6.72 ms, p95 7.53 ms per document
 * Tokens per transaction: 114.0 (estimated as chars/4 — mock provider does not tokenize)
 * Cost per transaction: $0.000000 (mock provider makes no paid calls)
 

@@ -82,14 +82,15 @@ class AIService:
 
     # ------------------------------------------------------------------ public
     def extract_document(self, db: Session | None, *, text: str, accounts: Sequence[dict],
-                         image_b64: str | None = None, image_mime: str | None = None
-                         ) -> AIOutcome[DocumentExtraction]:
+                         image_b64: str | None = None, image_mime: str | None = None,
+                         business_name: str | None = None) -> AIOutcome[DocumentExtraction]:
         use_image = bool(image_b64) and self.provider.supports_images
-        system, user = extraction_messages(text, accounts, self.settings.max_document_chars, use_image)
+        business = self.settings.business_name if business_name is None else business_name
+        system, user = extraction_messages(text, accounts, self.settings.max_document_chars, use_image, business)
         req = AIRequest(task="extract_document", system=system, user=user, schema_name="document_extraction",
                         json_schema=EXTRACTION_JSON_SCHEMA,
                         image_b64=image_b64 if use_image else None, image_mime=image_mime,
-                        payload={"text": text, "accounts": list(accounts)})
+                        payload={"text": text, "accounts": list(accounts), "business_name": business})
         return self._run(db, req, DocumentExtraction, items=1)
 
     def categorize(self, db: Session | None, *, transactions: Sequence[dict], accounts: Sequence[dict]

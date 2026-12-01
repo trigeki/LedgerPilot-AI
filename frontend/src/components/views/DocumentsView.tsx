@@ -38,7 +38,7 @@ export function DocumentsView() {
       {data && data.length === 0 && <EmptyState title="No documents uploaded yet" />}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         {data?.map((d) => (
-          <article key={d.id} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <article key={d.id} className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 className="font-semibold text-slate-900">{d.vendor ?? "Unknown vendor"}</h2>

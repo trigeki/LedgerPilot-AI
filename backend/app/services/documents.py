@@ -24,7 +24,7 @@ from app.services.validation import validate_extraction
 
 
 def process_document(db: Session, *, data: bytes, filename: str, sniffed: files.SniffedFile,
-                     ai: AIService | None = None) -> Document:
+                     ai: AIService | None = None, business_name: str | None = None) -> Document:
     settings = get_settings()
     ai = ai or AIService()
     stored = files.store(data, settings.upload_dir, sniffed.mime)
@@ -42,7 +42,7 @@ def process_document(db: Session, *, data: bytes, filename: str, sniffed: files.
     doc.injection_flags = scan(text)
     image_b64 = base64.b64encode(data).decode() if sniffed.kind == "image" else None
     outcome = ai.extract_document(db, text=text, accounts=account_payload(accounts), image_b64=image_b64,
-                                  image_mime=sniffed.mime if image_b64 else None)
+                                  image_mime=sniffed.mime if image_b64 else None, business_name=business_name)
     doc.ai_provider, doc.ai_model = outcome.provider, outcome.model
     log_event(db, actor="ai", event_type="ai.extract_document", entity_type="document", entity_id=doc.id,
               payload={"ok": outcome.ok, "error": outcome.error, "latency_ms": outcome.latency_ms,

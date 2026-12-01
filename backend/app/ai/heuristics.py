@@ -50,6 +50,11 @@ def _clean_amount(raw: str) -> str:
     return raw.replace("$", "").replace(" ", "").strip()
 
 
+def labelled_amounts(text: str, field: str) -> list[str]:
+    """All amounts printed next to a label for `field` ("subtotal", "tax" or "total")."""
+    return [_clean_amount(a) for a in _FIELD[field].findall(text)]
+
+
 def parse_date(text: str) -> str | None:
     for rx, fmt in _DATE_PATTERNS:
         for m in rx.finditer(text):
@@ -60,7 +65,7 @@ def parse_date(text: str) -> str | None:
     return None
 
 
-def extract_fields(text: str, own_business_names: Sequence[str] = ("Northwind Studio",)) -> dict:
+def extract_fields(text: str, own_business_names: Sequence[str] = ()) -> dict:
     """Best-effort field extraction from document text."""
     out: dict = {"line_items": []}
     m = _FIELD["vendor"].search(text)
@@ -73,9 +78,8 @@ def extract_fields(text: str, own_business_names: Sequence[str] = ("Northwind St
                 break
     out["vendor"] = vendor
     bill_to = _FIELD["bill_to"].search(text)
-    is_income = bool(
-        vendor and any(name.lower() in vendor.lower() for name in own_business_names)
-    ) or bool(re.search(r"\binvoice to\b|\bremit to:? northwind\b", text, re.I))
+    names = [n.lower() for n in own_business_names if n]
+    is_income = bool(vendor and any(n in vendor.lower() for n in names))
     if is_income and bill_to:
         out["counterparty"] = bill_to.group(1).strip()
     out["direction"] = "income" if is_income else "expense"

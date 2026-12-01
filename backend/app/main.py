@@ -45,6 +45,18 @@ def create_app() -> FastAPI:
     )
 
     @app.middleware("http")
+    async def upload_size_guard(request: Request, call_next):
+        # Reject oversized uploads from the Content-Length header *before* Starlette buffers the
+        # multipart body to disk. The handler still enforces the exact per-file limit.
+        if request.method == "POST" and request.url.path == "/api/uploads":
+            length = request.headers.get("content-length")
+            if length is None:
+                return JSONResponse({"detail": "Content-Length header required"}, status_code=411)
+            if not length.isdigit() or int(length) > (settings.max_upload_mb + 1) * 1024 * 1024:
+                return JSONResponse({"detail": f"file exceeds {settings.max_upload_mb} MB limit"}, status_code=413)
+        return await call_next(request)
+
+    @app.middleware("http")
     async def security_headers(request: Request, call_next):
         response = await call_next(request)
         response.headers.setdefault("X-Content-Type-Options", "nosniff")

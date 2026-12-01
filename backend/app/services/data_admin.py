@@ -6,7 +6,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.demo.generator import bank_csv, sample_documents
+from app.demo.generator import BUSINESS, bank_csv, sample_documents
 from app.models import (
     Account,
     AIUsage,
@@ -56,7 +56,7 @@ def load_demo(db: Session) -> dict:
     docs = []
     for name, blob in sample_documents():
         sniffed = files.sniff(blob, name)
-        docs.append(process_document(db, data=blob, filename=name, sniffed=sniffed))
+        docs.append(process_document(db, data=blob, filename=name, sniffed=sniffed, business_name=BUSINESS))
     recon = run_reconciliation(db)
     log_event(db, actor="user", event_type="demo.loaded",
               payload={"transactions": len(txns), "documents": len(docs)})

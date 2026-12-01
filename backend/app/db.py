@@ -18,6 +18,7 @@ def _make_engine(url: str) -> Engine:
     connect_args: dict = {}
     if url.startswith("sqlite"):
         connect_args["check_same_thread"] = False
+        connect_args["timeout"] = 30  # seconds to wait for the write lock
         path = url.split("sqlite:///", 1)[-1]
         if path and path != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -26,10 +27,19 @@ def _make_engine(url: str) -> Engine:
 
         @event.listens_for(engine, "connect")
         def _sqlite_pragmas(dbapi_conn, _record):  # pragma: no cover - trivial
+            # Take over transaction control from pysqlite so we can issue BEGIN IMMEDIATE.
+            dbapi_conn.isolation_level = None
             cur = dbapi_conn.cursor()
             cur.execute("PRAGMA foreign_keys=ON")
             cur.execute("PRAGMA journal_mode=WAL")
             cur.close()
+
+        @event.listens_for(engine, "begin")
+        def _sqlite_begin_immediate(conn):  # pragma: no cover - trivial
+            # Every transaction acquires the write lock up front. This serialises writers so the
+            # audit log's "read last hash -> append" step can never interleave between requests
+            # (which previously forked the hash chain under concurrent load).
+            conn.exec_driver_sql("BEGIN IMMEDIATE")
 
     return engine
 

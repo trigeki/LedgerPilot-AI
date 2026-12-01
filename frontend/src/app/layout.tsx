@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               AI suggestions are reviewed against deterministic checks. Not tax, legal or accounting advice.
             </p>
           </header>
-          <main id="main" className="flex-1 px-4 py-6 sm:px-8">
+          <main id="main" className="min-w-0 flex-1 px-4 py-6 sm:px-8">
             {children}
           </main>
         </div>

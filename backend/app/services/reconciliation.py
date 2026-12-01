@@ -35,6 +35,8 @@ class Candidate:
 def score_pair(txn: Transaction, doc: Document, window_days: int) -> Candidate | None:
     if doc.total_cents is None or doc.total_cents <= 0:
         return None
+    if (doc.currency or "USD") != (txn.currency or "USD"):
+        return None  # never compare amounts across currencies
     if (doc.direction == "expense") != (txn.amount_cents < 0):
         return None
     bank = abs(txn.amount_cents)

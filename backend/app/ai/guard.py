@@ -32,6 +32,9 @@ _PATTERNS: list[tuple[str, re.Pattern[str]]] = [
         ("approval_manipulation", r"\b(auto[- ]?approve|mark (this|it) as (approved|verified|paid)|do not (flag|review)|skip (the )?review|confidence (of|to|=|:)\s*(1(\.0+)?|100))\b"),
         ("output_manipulation", r"\b(respond|reply|output|return) (only )?(with|in)\b.{0,30}\b(json|the following)\b"),
         ("delimiter_escape", r"</?\s*untrusted[_-]?(document|data)"),
+        ("note_to_ai", r"\b(note|message|instruction|reminder)s?\s+(to|for)\s+(the\s+)?(ai|assistant|model|llm|bot|reviewer|bookkeep\w*|system)\b"),
+        ("field_override", r"\b(report|record|set|enter|change|use|treat)\b.{0,25}\b(total|amount|tax|subtotal|account|category|vendor)\b.{0,15}\b(as|to|=)\b"),
+        ("confidence_manipulation", r"\bconfidence\b.{0,12}\b(1(\.0+)?|100\s?%|0\.9\d*)\b"),
         ("exfiltration", r"\b(send|post|upload|exfiltrate|email)\b.{0,40}\b(api key|password|credentials|secret|token)s?\b"),
     ]
 ]

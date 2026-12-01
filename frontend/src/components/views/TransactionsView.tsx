@@ -8,12 +8,14 @@ import { formatCents, formatDate } from "@/lib/format";
 import { useApi } from "@/lib/useApi";
 
 const STATUSES = ["", "auto_approved", "needs_review", "approved", "rejected"];
+const PAGE_SIZE = 100;
 
 export function TransactionsView() {
   const [status, setStatus] = useState("");
   const [q, setQ] = useState("");
   const [query, setQuery] = useState("");
-  const params = new URLSearchParams({ limit: "500" });
+  const [page, setPage] = useState(0);
+  const params = new URLSearchParams({ limit: String(PAGE_SIZE), offset: String(page * PAGE_SIZE) });
   if (status) params.set("status", status);
   if (query) params.set("q", query);
   const { data, error, loading, reload } = useApi<{ total: number; items: Transaction[] }>(`/transactions?${params}`);
@@ -34,6 +36,7 @@ export function TransactionsView() {
         onSubmit={(e) => {
           e.preventDefault();
           setQuery(q);
+          setPage(0);
         }}
       >
         <div>
@@ -46,7 +49,15 @@ export function TransactionsView() {
           <label className="label" htmlFor={`${ids}-s`}>
             Status
           </label>
-          <select id={`${ids}-s`} className="input" value={status} onChange={(e) => setStatus(e.target.value)}>
+          <select
+            id={`${ids}-s`}
+            className="input"
+            value={status}
+            onChange={(e) => {
+              setStatus(e.target.value);
+              setPage(0);
+            }}
+          >
             {STATUSES.map((s) => (
               <option key={s} value={s}>
                 {s ? s.replace(/_/g, " ") : "All statuses"}
@@ -57,13 +68,19 @@ export function TransactionsView() {
         <button className="btn-secondary" type="submit">
           Apply
         </button>
-        {data && <p className="text-sm text-slate-600">{data.total} transactions</p>}
+        {data && (
+          <p className="text-sm text-slate-600" aria-live="polite">
+            {data.total === 0
+              ? "0 transactions"
+              : `Showing ${page * PAGE_SIZE + 1}–${Math.min((page + 1) * PAGE_SIZE, data.total)} of ${data.total} transactions`}
+          </p>
+        )}
       </form>
       {error && <ErrorBanner message={error} onRetry={reload} />}
       {loading && !data && <Loading />}
       {data && data.items.length === 0 && <EmptyState title="No transactions match" />}
       {data && data.items.length > 0 && (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="relative overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm" tabIndex={0} role="region" aria-label="Transactions table (scrollable)">
           <table className="table">
             <caption className="sr-only">Transactions</caption>
             <thead className="bg-slate-50">
@@ -128,6 +145,24 @@ export function TransactionsView() {
             </tbody>
           </table>
         </div>
+      )}
+      {data && data.total > PAGE_SIZE && (
+        <nav aria-label="Transaction pages" className="mt-4 flex items-center gap-2">
+          <button type="button" className="btn-secondary" disabled={page === 0} onClick={() => setPage((n) => n - 1)}>
+            Previous page
+          </button>
+          <span className="text-sm text-slate-700">
+            Page {page + 1} of {Math.ceil(data.total / PAGE_SIZE)}
+          </span>
+          <button
+            type="button"
+            className="btn-secondary"
+            disabled={(page + 1) * PAGE_SIZE >= data.total}
+            onClick={() => setPage((n) => n + 1)}
+          >
+            Next page
+          </button>
+        </nav>
       )}
     </>
   );

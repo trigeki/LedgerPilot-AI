@@ -16,6 +16,10 @@ services:
       context: ./frontend
       args:
         BACKEND_URL: http://backend:8000
+    environment:
+      APP_USERNAME: ${APP_USERNAME:-}
+      APP_PASSWORD: ${APP_PASSWORD:-}
+      API_TOKEN: ${API_TOKEN:-}
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:

@@ -76,7 +76,7 @@ export function AuditView() {
             </div>
             <details className="mt-1">
               <summary className="cursor-pointer text-xs text-indigo-700">Details</summary>
-              <pre className="mt-2 max-h-64 overflow-auto rounded bg-slate-50 p-2 text-xs text-slate-800">
+              <pre tabIndex={0} aria-label={`Event ${e.id} details`} className="mt-2 max-h-64 overflow-auto rounded bg-slate-50 p-2 text-xs text-slate-800">
                 {JSON.stringify(e.payload, null, 2)}
               </pre>
               <p className="mt-1 break-all font-mono text-[11px] text-slate-600">hash {e.hash}</p>
