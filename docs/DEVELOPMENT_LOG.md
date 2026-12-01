@@ -34,3 +34,11 @@ fixed. Test counts are copied from real runs in the build environment
   * Tightened the definition of "false validation alarm".
 * No real-LLM numbers are reported, because no API key was available in the build environment. The harness supports `AI_PROVIDER=openai|anthropic|local`.
 * **Tests:** 72 passed.
+
+## Phase 6: Frontend
+* Next.js 16.4 (App Router, Cache Components), TypeScript, and Tailwind 4. Pages: dashboard, upload, review queue, transactions, documents, reconciliation, reports & export, audit trail, settings, and the privacy & AI notice.
+* The Google-font import from the scaffold was removed, so the UI makes no third-party requests and builds work offline. A CSP and security headers are set in `next.config.ts`.
+* **Tests:** Vitest + Testing Library, 19 passed. `tsc --noEmit` and ESLint are clean, and the production build succeeds (11 routes).
+* **E2E:** `scripts/e2e-smoke.mjs` (Playwright) drives the running stack: loads the demo, resolves a review item, runs reconciliation, downloads an Excel export, verifies the audit chain, uploads an inconsistent invoice, and checks that the skip link is the first focusable element. All checks pass.
+* **Found:** the first E2E run counted table rows from hidden pages. Cache Components keeps visited routes mounted under React `<Activity>`. Switched to role-based locators, which ignore hidden DOM. This was not an app bug.
+* Screenshots in `docs/screenshots/` were captured from this E2E run against the real stack in demo mode.
