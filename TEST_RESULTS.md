@@ -21,7 +21,8 @@ Nothing here is estimated or extrapolated. Where something was not run, it says 
 | Secret canary | key planted, provider failure forced | key found in **0** responses, logs or DB files |
 | Backup/restore drill | online backup → restore on fresh instance | **identical** counts; audit chain valid |
 | GitHub Actions CI (run 1, commit `6791e06`) | push to private repo | backend ✅ · docker ✅ · frontend ❌ (CI-01) · e2e skipped |
-| GitHub Actions CI (run 2, commit `7b97270`) | push to private repo | see [CI status](#ci-status) |
+| GitHub Actions CI (run 2, commit `7b97270`) | push to private repo | backend ✅ · frontend ✅ · docker ✅ · e2e ❌ (CI-02) |
+| GitHub Actions CI (run 3, commit `4ec3a74`) | push to private repo | **all 4 jobs ✅** |
 | Docker images | built in CI | **build passes**; `docker compose up` **NOT TESTED** (no Docker daemon in the audit environment) |
 | Real AI providers (OpenAI/Anthropic/local) | — | **NOT TESTED** against live APIs (no keys); adapters tested with mocked HTTP only |
 | Manual accessibility (screen reader, zoom, voice) | — | **NOT TESTED** |
@@ -86,4 +87,5 @@ Localhost timings exclude network latency and real-model latency. Real-provider 
   (`Cannot find name 'LayoutProps'`, a clean-checkout-only defect, CI-01), e2e skipped.
 * **Run 2** (`46722253499`, commit `7b97270`): backend ✅, frontend ✅ (CI-01 fixed), docker ✅, e2e ❌ at
   start-up: `wait-on` timed out because `/api/health` returned 405 to HEAD probes (CI-02).
-* **Run 3**: _pending at time of writing; see below._
+* **Run 3** (`46723091582`, commit `4ec3a74`): **all jobs passed**: backend ✅, frontend ✅, docker ✅, e2e ✅
+  (log: "All e2e checks passed"; "No automated accessibility violations found").

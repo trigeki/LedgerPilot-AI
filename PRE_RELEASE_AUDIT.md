@@ -18,7 +18,7 @@
 | No open High security vulnerabilities | ✅ 3 High found and fixed with re-tests (AUD-01, AI-01, SEC-01); 0 open |
 | No FAIL in core functionality (F1–F3) | ✅ |
 | No FAIL in an applicable compliance requirement | ✅ no FAIL, but **8 legal/accessibility items are NOT TESTED** pending qualified human review ⚖️ |
-| CI passes on the release commit | see [D1](#d-deployment) |
+| CI passes on the release commit | ✅ run `46723091582` all jobs green (later commits change documentation only; re-confirm CI on the exact commit you release) |
 | **Owner's written approval** | ⛔ **pending**. See [Sign-off](#sign-off). |
 
 **Recommendation**
@@ -97,7 +97,7 @@ affected by a stale server process (re-run on a fresh server).
 | ID | Status | Evidence |
 |---|---|---|
 | F1 Core flows | **PASS** | All 12 core requirements are covered by passing backend tests (83) and frontend tests (20); mapping in docs/PLAN.md §7. |
-| F2 End to end | **PASS** | `e2e-smoke.mjs` 13/13 on a fresh production build (demo load, review correction, reconciliation, Excel download, audit verify, inconsistent-invoice upload, keyboard). CI E2E: see D1. |
+| F2 End to end | **PASS** | `e2e-smoke.mjs` 13/13 locally on a fresh production build and in CI run `46723091582` (demo load, review correction, reconciliation, Excel download, audit verify, inconsistent-invoice upload, keyboard). |
 | F3 Error handling | **PASS** | Provider outage (mock and real HTTP connection refused) → items routed to review, 201; malformed AI output → review; malformed CSV rows reported per row; bad/bomb PDF → 422; oversize → 413; executable → 422. |
 
 ### S. Security: see SECURITY_REPORT.md
@@ -134,7 +134,7 @@ affected by a stale server process (re-run on a fresh server).
 ### D. Deployment
 | ID | Status | Evidence |
 |---|---|---|
-| D1 CI | **PASS** _(pending final confirmation; see below)_ | Run 1 (`46721908423`): backend ✅, docker ✅, frontend ❌ (CI-01). Run 2 (`46722253499`, `7b97270`): backend ✅, frontend ✅, docker ✅, e2e ❌ (CI-02, health probe). Run 3: see TEST_RESULTS.md. |
+| D1 CI | **PASS** | Run 1 (`46721908423`): backend ✅, docker ✅, frontend ❌ (CI-01). Run 2 (`46722253499`, `7b97270`): backend ✅, frontend ✅, docker ✅, e2e ❌ (CI-02, health probe). **Run 3 (`46723091582`, `4ec3a74`): all 4 jobs ✅**: backend (pip-audit, ruff, 83 tests, evaluation), frontend (npm audit, typecheck, lint, 20 tests, build), docker (both images built), e2e (Playwright "All e2e checks passed"; axe "No automated accessibility violations found"). | |
 | D2 Containers | **NOT TESTED** (build PASS) | Both images build in CI (docker job ✅ in both runs). `docker compose up` was never executed: no Docker daemon in the audit environment. |
 | D3 Configuration | **PASS** | `.env.example` lists every setting with secure defaults (auth vars documented as required for networked use); `docker compose config` validates; frontend bound to 127.0.0.1; backend not published. |
 | D4 Backup/recovery | **PASS** | OPS-01 fixed; restore drill executed with identical results. |

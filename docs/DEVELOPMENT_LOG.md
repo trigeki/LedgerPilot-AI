@@ -50,3 +50,10 @@ fixed. Test counts are copied from real runs in the build environment
 * GitHub Actions: backend lint, tests and coverage; offline evaluation with results uploaded as an artefact; frontend typecheck, lint, tests and build; Playwright E2E; Docker build. **The workflow has not yet run on GitHub.**
 * Docs: README, ARCHITECTURE (Mermaid), EVALUATION, COMPLIANCE (20-point checklist plus additional safeguards), SECURITY, CONTRIBUTING, ROADMAP, and the MIT licence. A secret scan of the tree found no keys or personal data.
 * **Final verification:** backend 72 tests passed (91% coverage), ruff clean; evaluation 13/14 targets met (categorisation accuracy fails, as reported); frontend 19 tests passed, typecheck, lint and build clean; E2E 13/13 checks passed.
+
+## Pre-release audit
+* Wrote `PRE_RELEASE_CHECKLIST.md`; none existed. Produced PRE_RELEASE_AUDIT, SECURITY_REPORT, TEST_RESULTS, KNOWN_LIMITATIONS and RELEASE_NOTES.
+* Fixed 4 High findings: audit-chain race under concurrency, compromised-model fabricated total, no usable UI authentication, and the CI type-check failing on a clean checkout.
+* Fixed 8 Medium findings: upload buffering, PDF bomb 500, hard-coded business direction, cross-currency matching, transaction pagination, two accessibility issues, and the CI health probe. Added a backup/restore procedure (OPS-01).
+* Tests: backend 83 (92%), frontend 20, E2E 13/13, axe 0 violations. CI run `46723091582`: all jobs green, including the Docker build.
+* The release is **not approved**. It awaits owner sign-off and the items that need qualified human review.
