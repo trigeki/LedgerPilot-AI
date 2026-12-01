@@ -50,16 +50,16 @@ See [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) for the full diagram and data flow
 
 ## 4. Phases
 
-| Phase | Scope | Exit criteria |
-|-------|-------|---------------|
-| 0 | Plan, ADRs, backlog, acceptance criteria | This document |
-| 1 | Backend foundation: config, DB models, chart of accounts, audit log, health API | Unit tests pass |
-| 2 | AI layer: provider abstraction, mock/OpenAI/Anthropic/local adapters, schemas, injection guard, usage tracking | Provider tests with mocked HTTP pass |
-| 3 | Ingestion & processing: uploads, CSV/PDF parsing, extraction, validation, categorisation, review queue | API tests pass |
-| 4 | Duplicate detection, reconciliation, P&L, CSV/XLSX export, demo mode | Unit + API tests pass |
-| 5 | Evaluation framework (≥100 labelled synthetic transactions) and results | `python -m evaluation.run_eval` produces a report |
-| 6 | Frontend: dashboard, upload, transactions, review, reconciliation, reports, audit, settings | Type-check, lint, unit tests, production build pass |
-| 7 | Docker, CI, docs, screenshots, compliance review | `docker compose` config valid; CI workflow present; screenshots captured from the running app |
+| Phase | Scope | Exit criteria | Status |
+|-------|-------|---------------|--------|
+| 0 | Plan, ADRs, backlog, acceptance criteria | This document | ✅ done |
+| 1 | Backend foundation: config, DB models, chart of accounts, audit log, health API | Unit tests pass | ✅ done |
+| 2 | AI layer: provider abstraction, mock/OpenAI/Anthropic/local adapters, schemas, injection guard, usage tracking | Provider tests with mocked HTTP pass | ✅ done |
+| 3 | Ingestion & processing: uploads, CSV/PDF parsing, extraction, validation, categorisation, review queue | API tests pass | ✅ done |
+| 4 | Duplicate detection, reconciliation, P&L, CSV/XLSX export, demo mode | Unit + API tests pass | ✅ done |
+| 5 | Evaluation framework (≥100 labelled synthetic transactions) and results | `python -m evaluation.run_eval` produces a report | ✅ done |
+| 6 | Frontend: dashboard, upload, transactions, review, reconciliation, reports, audit, settings | Type-check, lint, unit tests, production build pass | ✅ done |
+| 7 | Docker, CI, docs, screenshots, compliance review | `docker compose` config valid; CI workflow present; screenshots captured from the running app | ✅ done (image build not verified locally; no Docker daemon) |
 
 ## 5. Backlog
 
@@ -115,3 +115,20 @@ Priorities: **P0** = required for v0.1, **P1** = should have, **P2** = roadmap.
 11. Evaluation runs on ≥100 labelled synthetic transactions and reports measured
     metrics against stated targets (pass/fail shown honestly).
 12. Backend and frontend test suites and the production build pass in CI.
+
+## 7. Acceptance-criteria status (v0.1)
+
+| # | Status | Evidence |
+|---|---|---|
+| 1 | ✅ local dev · ⚠️ Docker unverified | E2E run against local servers; `docker compose config` validates; the CI `docker` job builds the images |
+| 2 | ✅ | `test_csv_signed_amounts_and_row_errors`, `test_csv_import_categorises_routes_and_flags_duplicates` |
+| 3 | ✅ | `test_pdf_invoice_extraction_and_validation`, `test_inconsistent_invoice_goes_to_review` |
+| 4 | ✅ | `test_policy`, API tests |
+| 5 | ✅ | `test_ai_outage_routes_to_review`, `test_out_of_chart_account_is_rejected`, `test_service_rejects_malformed_output` |
+| 6 | ✅ | `test_injection_document_is_never_auto_approved`; evaluation injection recall 100% |
+| 7 | ✅ | `test_pnl_integrity_property` (500 random transactions); evaluation report-integrity checks |
+| 8 | ✅ | `test_demo_reconciliation_exports_and_reset` (matched + unresolved + unmatched = all bank lines) |
+| 9 | ✅ | XLSX net income equals API value (test + evaluation) |
+| 10 | ✅ | `test_audit_chain_detects_tampering`; E2E chain verification |
+| 11 | ✅ | `docs/EVALUATION.md` (one target fails and is reported as failing) |
+| 12 | ✅ locally | All suites pass locally; CI has not yet been run on GitHub |

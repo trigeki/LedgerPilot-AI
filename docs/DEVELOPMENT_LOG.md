@@ -42,3 +42,11 @@ fixed. Test counts are copied from real runs in the build environment
 * **E2E:** `scripts/e2e-smoke.mjs` (Playwright) drives the running stack: loads the demo, resolves a review item, runs reconciliation, downloads an Excel export, verifies the audit chain, uploads an inconsistent invoice, and checks that the skip link is the first focusable element. All checks pass.
 * **Found:** the first E2E run counted table rows from hidden pages. Cache Components keeps visited routes mounted under React `<Activity>`. Switched to role-based locators, which ignore hidden DOM. This was not an app bug.
 * Screenshots in `docs/screenshots/` were captured from this E2E run against the real stack in demo mode.
+
+## Phase 7: Packaging, CI, documentation
+* Backend and frontend Dockerfiles (non-root users, standalone Next.js output, healthcheck) and Docker Compose (backend not published to the host). `docker compose config` validates.
+* **Not verified:** the images were not built in the development environment because no Docker daemon was available. The CI `docker` job builds them.
+* The standalone Next.js server was verified locally: it serves pages, proxies `/api`, and sends the CSP header.
+* GitHub Actions: backend lint, tests and coverage; offline evaluation with results uploaded as an artefact; frontend typecheck, lint, tests and build; Playwright E2E; Docker build. **The workflow has not yet run on GitHub.**
+* Docs: README, ARCHITECTURE (Mermaid), EVALUATION, COMPLIANCE (20-point checklist plus additional safeguards), SECURITY, CONTRIBUTING, ROADMAP, and the MIT licence. A secret scan of the tree found no keys or personal data.
+* **Final verification:** backend 72 tests passed (91% coverage), ruff clean; evaluation 13/14 targets met (categorisation accuracy fails, as reported); frontend 19 tests passed, typecheck, lint and build clean; E2E 13/13 checks passed.

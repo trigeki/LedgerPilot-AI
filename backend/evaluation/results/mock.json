@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-01T18:33:21.416885+00:00",
+ "run_at": "2026-12-01T18:45:55.825269+00:00",
  "provider": "mock",
  "model": "mock-deterministic-v1",
  "environment": {
@@ -82,7 +82,7 @@
   {
    "metric": "mean_categorization_latency_ms_per_txn_max",
    "target": 2000,
-   "measured": 1.178,
+   "measured": 1.348,
    "result": "PASS"
   },
   {
@@ -122,16 +122,16 @@
    "recall": 1.0
   },
   "latency": {
-   "categorization_total_ms": 194.3,
-   "ms_per_transaction": 1.178,
+   "categorization_total_ms": 222.46,
+   "ms_per_transaction": 1.348,
    "calls": 9,
    "failures": 0,
    "items": 165,
    "input_tokens": 12070,
    "output_tokens": 6742,
    "tokens_estimated": true,
-   "avg_call_latency_ms": 1.7,
-   "p95_call_latency_ms": 2.07,
+   "avg_call_latency_ms": 1.83,
+   "p95_call_latency_ms": 2.26,
    "total_cost_usd": 0.0
   },
   "cost_per_transaction_usd": 0.0,
@@ -307,16 +307,16 @@
   "validation_false_alarms_on_clean_docs": 0,
   "injection_recall": 1.0,
   "latency": {
-   "p50_ms_per_document": 6.46,
-   "p95_ms_per_document": 7.8,
+   "p50_ms_per_document": 7.13,
+   "p95_ms_per_document": 9.44,
    "calls": 48,
    "failures": 0,
    "items": 48,
    "input_tokens": 40697,
    "output_tokens": 6420,
    "tokens_estimated": true,
-   "avg_call_latency_ms": 0.34,
-   "p95_call_latency_ms": 0.52,
+   "avg_call_latency_ms": 0.37,
+   "p95_call_latency_ms": 0.5,
    "total_cost_usd": 0.0
   },
   "cost_per_document_usd": 0.0,
