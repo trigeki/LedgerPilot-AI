@@ -22,3 +22,15 @@ fixed. Test counts are copied from real runs in the build environment
 * Upload sniffing (magic bytes), bank CSV parser with per-row errors, PDF text extraction, deterministic validation of extracted amounts, categorisation policy, review queue, duplicate detection, reconciliation, P&L, CSV/XLSX export with formula-injection protection, demo data, data export, and full deletion.
 * **Bug found in smoke test:** the Bright Dental payment matched its invoice with a vendor-similarity score of only 0.27. Cause: the vendor name derived from the bank memo is truncated to four words ("Zelle Payment From Bright"). Fix: strip payment-rail prefixes during normalisation and compare against both the vendor and the full description. The pair now matches.
 * **Tests:** 70 passed cumulative, including a 500-transaction property test showing P&L net income equals the signed sum of posted transactions to the cent. `ruff check` is clean.
+
+## Phase 5: Evaluation framework
+* `evaluation/generate_dataset.py` (seed 2026) produces 165 labelled transactions (easy/medium/hard, 12 true duplicates plus hard negatives, 5 injection rows), 48 labelled documents (40 standard plus 8 hand-written out-of-distribution layouts), and 41 bank lines with ground-truth reconciliation links.
+* `evaluation/run_eval.py` runs the **real pipeline** against the dataset and writes JSON and Markdown results. Targets were fixed in code before the first run.
+* **Mock-provider result:** categorisation accuracy is 72.7%, which **fails** the 85% target: 100% on easy rows, 11.6% on hard rows. All 3 wrong auto-approvals are "HERTZ RENT-A-CAR" categorised as Rent, a keyword trap. The baseline is useful for showing the pipeline and the review gate, not for accuracy.
+* **Honesty fixes to the harness during this phase:**
+  * The first version contained only documents in the parser's own template format and scored 100%. Added 8 out-of-distribution documents; accuracy on those is 76.8%.
+  * Added a *silent amount error* metric: a wrong amount that was not routed to review. Result: 0. Every mis-extracted amount was caught by deterministic validation.
+  * Renamed a latency metric mislabelled as p95 (it is a mean).
+  * Tightened the definition of "false validation alarm".
+* No real-LLM numbers are reported, because no API key was available in the build environment. The harness supports `AI_PROVIDER=openai|anthropic|local`.
+* **Tests:** 72 passed.

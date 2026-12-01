@@ -1,0 +1,330 @@
+[
+ {
+  "date": "2026-01-18",
+  "description": "ACH DEBIT COBALT CLOUD HOSTING",
+  "amount": "-567.00",
+  "expected_document_id": 33,
+  "expected_status": "matched",
+  "id": 1
+ },
+ {
+  "date": "2026-01-23",
+  "description": "GUSTO PAYROLL",
+  "amount": "-637.45",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 2
+ },
+ {
+  "date": "2026-01-25",
+  "description": "JUNIPER ADS NETWORK JUN-1037",
+  "amount": "-486.00",
+  "expected_document_id": 38,
+  "expected_status": "matched",
+  "id": 3
+ },
+ {
+  "date": "2026-01-30",
+  "description": "SAFFRON BISTRO SAF-1009",
+  "amount": "-382.97",
+  "expected_document_id": 10,
+  "expected_status": "matched",
+  "id": 4
+ },
+ {
+  "date": "2026-02-03",
+  "description": "ACH DEBIT HARBOR COWORKING LLC",
+  "amount": "-5995.50",
+  "expected_document_id": 22,
+  "expected_status": "unresolved",
+  "id": 5
+ },
+ {
+  "date": "2026-02-17",
+  "description": "STRIPE FEE",
+  "amount": "-155.03",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 6
+ },
+ {
+  "date": "2026-02-20",
+  "description": "GUSTO PAYROLL",
+  "amount": "-588.42",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 7
+ },
+ {
+  "date": "2026-02-24",
+  "description": "ACH DEBIT SWIFT COURIER CO",
+  "amount": "-206.50",
+  "expected_document_id": 24,
+  "expected_status": "matched",
+  "id": 8
+ },
+ {
+  "date": "2026-02-26",
+  "description": "METRO POWER & LIGHT",
+  "amount": "-155.11",
+  "expected_document_id": 29,
+  "expected_status": "matched",
+  "id": 9
+ },
+ {
+  "date": "2026-03-21",
+  "description": "SWIFT COURIER CO SWI-1013",
+  "amount": "-45.63",
+  "expected_document_id": 14,
+  "expected_status": "matched",
+  "id": 10
+ },
+ {
+  "date": "2026-03-24",
+  "description": "ACH DEBIT SWIFT COURIER CO",
+  "amount": "-91.26",
+  "expected_document_id": 34,
+  "expected_status": "matched",
+  "id": 11
+ },
+ {
+  "date": "2026-03-27",
+  "description": "ACH DEBIT GRANITE INSURANCE GROUP",
+  "amount": "-915.84",
+  "expected_document_id": 26,
+  "expected_status": "matched",
+  "id": 12
+ },
+ {
+  "date": "2026-04-01",
+  "description": "STRIPE FEE",
+  "amount": "-821.39",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 13
+ },
+ {
+  "date": "2026-04-05",
+  "description": "JUNIPER ADS NETWORK",
+  "amount": "-1863.00",
+  "expected_document_id": 18,
+  "expected_status": "matched",
+  "id": 14
+ },
+ {
+  "date": "2026-04-09",
+  "description": "ACH DEBIT REDWOOD PACKAGING WHOLESALE",
+  "amount": "-138.24",
+  "expected_document_id": 17,
+  "expected_status": "matched",
+  "id": 15
+ },
+ {
+  "date": "2026-04-12",
+  "description": "ACH DEBIT SAFFRON BISTRO",
+  "amount": "-9.72",
+  "expected_document_id": 30,
+  "expected_status": "matched",
+  "id": 16
+ },
+ {
+  "date": "2026-04-12",
+  "description": "LYFT RIDE",
+  "amount": "-47.08",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 17
+ },
+ {
+  "date": "2026-05-09",
+  "description": "LUMEN LEGAL LLP",
+  "amount": "-1134.00",
+  "expected_document_id": 25,
+  "expected_status": "matched",
+  "id": 18
+ },
+ {
+  "date": "2026-05-17",
+  "description": "STARBUCKS STORE 1182",
+  "amount": "-797.62",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 19
+ },
+ {
+  "date": "2026-05-21",
+  "description": "HARBOR COWORKING LLC",
+  "amount": "-5996.00",
+  "expected_document_id": 2,
+  "expected_status": "unresolved",
+  "id": 20
+ },
+ {
+  "date": "2026-05-27",
+  "description": "GUSTO PAYROLL",
+  "amount": "-11.54",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 21
+ },
+ {
+  "date": "2026-06-01",
+  "description": "LUMEN LEGAL LLP",
+  "amount": "-840.00",
+  "expected_document_id": 15,
+  "expected_status": "matched",
+  "id": 22
+ },
+ {
+  "date": "2026-06-18",
+  "description": "LUMEN LEGAL LLP LUM-1004",
+  "amount": "-1512.00",
+  "expected_document_id": 5,
+  "expected_status": "matched",
+  "id": 23
+ },
+ {
+  "date": "2026-07-15",
+  "description": "LUMEN LEGAL LLP",
+  "amount": "-420.00",
+  "expected_document_id": 35,
+  "expected_status": "matched",
+  "id": 24
+ },
+ {
+  "date": "2026-07-16",
+  "description": "REDWOOD PACKAGING WHOLESALE RED-1026",
+  "amount": "-15.60",
+  "expected_document_id": 27,
+  "expected_status": "matched",
+  "id": 25
+ },
+ {
+  "date": "2026-08-11",
+  "description": "BEST BUY 00412",
+  "amount": "-630.00",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 26
+ },
+ {
+  "date": "2026-08-19",
+  "description": "BRIGHTLINE OFFICE SUPPLY",
+  "amount": "-45.00",
+  "expected_document_id": 31,
+  "expected_status": "matched",
+  "id": 27
+ },
+ {
+  "date": "2026-09-01",
+  "description": "STARBUCKS STORE 1182",
+  "amount": "-861.49",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 28
+ },
+ {
+  "date": "2026-09-27",
+  "description": "BRIGHTLINE OFFICE SUPPLY",
+  "amount": "-96.66",
+  "expected_document_id": 21,
+  "expected_status": "matched",
+  "id": 29
+ },
+ {
+  "date": "2026-09-28",
+  "description": "ACH DEBIT METRO POWER & LIGHT",
+  "amount": "-689.38",
+  "expected_document_id": 19,
+  "expected_status": "matched",
+  "id": 30
+ },
+ {
+  "date": "2026-10-04",
+  "description": "ACH DEBIT COBALT CLOUD HOSTING",
+  "amount": "-259.20",
+  "expected_document_id": 13,
+  "expected_status": "matched",
+  "id": 31
+ },
+ {
+  "date": "2026-10-11",
+  "description": "GUSTO PAYROLL",
+  "amount": "-494.97",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 32
+ },
+ {
+  "date": "2026-10-13",
+  "description": "METRO POWER & LIGHT",
+  "amount": "-310.22",
+  "expected_document_id": 9,
+  "expected_status": "matched",
+  "id": 33
+ },
+ {
+  "date": "2026-10-13",
+  "description": "STARBUCKS STORE 1182",
+  "amount": "-323.32",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 34
+ },
+ {
+  "date": "2026-10-14",
+  "description": "ACH DEBIT METRO POWER & LIGHT",
+  "amount": "-690.88",
+  "expected_document_id": 39,
+  "expected_status": "unresolved",
+  "id": 35
+ },
+ {
+  "date": "2026-10-19",
+  "description": "STARBUCKS STORE 1182",
+  "amount": "-809.96",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 36
+ },
+ {
+  "date": "2026-10-26",
+  "description": "SAFFRON BISTRO",
+  "amount": "-270.20",
+  "expected_document_id": 40,
+  "expected_status": "unresolved",
+  "id": 37
+ },
+ {
+  "date": "2026-10-27",
+  "description": "GRANITE INSURANCE GROUP",
+  "amount": "-212.00",
+  "expected_document_id": 36,
+  "expected_status": "matched",
+  "id": 38
+ },
+ {
+  "date": "2026-11-17",
+  "description": "STARBUCKS STORE 1182",
+  "amount": "-426.89",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 39
+ },
+ {
+  "date": "2026-12-07",
+  "description": "BEST BUY 00412",
+  "amount": "-848.00",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 40
+ },
+ {
+  "date": "2027-04-10",
+  "description": "BEST BUY 00412",
+  "amount": "-242.10",
+  "expected_document_id": null,
+  "expected_status": "unmatched",
+  "id": 41
+ }
+]
